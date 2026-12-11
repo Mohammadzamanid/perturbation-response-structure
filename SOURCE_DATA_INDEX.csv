@@ -1,0 +1,23 @@
+panel,file_relative_to_source_data_unless_cca_prefix
+1a,v21_same_models_matched_gene_states.csv
+1b,v24_oracle_normalized_transport.csv
+2a,V27_0_1_PRIMARY_RESULT.json
+2b,v28_source_target_rank_grid.csv
+3a,V31_PRIMARY_RESULT.json
+3b,v31_SECONDARY_forward_compression_grid.csv
+4a,V32_RESULT.json
+4b,v32_both_demeaned_lineage.csv
+5a,cca/results/achilles_CCA_null.csv; cca/results/achilles_analysis_summary.json
+5b,cca/results/gdsc2_CCA_null.csv; cca/results/gdsc2_analysis_summary.json
+5c,cca/results/*_prediction_summary.csv
+5d,cca/results/*_target4_geometry.csv
+S1a,v21_matched_gene_split_half.csv
+S1b,v23_transport_rank_curve.csv
+S2a,v27_0_1_forward_pairing_null.csv; V27_0_1_PRIMARY_RESULT.json
+S2b,v27_0_1_primary_lineage_results.csv
+S3a/b,v28_source_target_rank_grid.csv
+S4a,v31_FORWARD_pairing_null.csv; V31_PRIMARY_RESULT.json
+S4b,v31_PRIMARY_lineage_results.csv
+S5a/b,v31_SECONDARY_forward_per_PC.csv
+S6a,v32_target_demeaned_pairing_null.csv; V32_RESULT.json
+S6b,v32_both_demeaned_pairing_null.csv; V32_RESULT.json

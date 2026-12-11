@@ -1,0 +1,20 @@
+# Keep provider and derived data out of Git until release review.
+cca/data/**
+cca/locks/**
+cca/results/**
+cca/original_results/**
+source_data/**
+figures/**
+*.npz
+*.rds
+*.xlsx
+*.zip
+*.parquet
+*.tsv
+*.csv
+!SOURCE_DATA_INDEX.csv
+.env
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
