@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "1d249303a35099be250be4f4e347e0f65443a44c3bf4e33cc4d0b796f059f2f4",
+  "source_url": "https://cog.sanger.ac.uk/cmp/download/essentiality_matrices.zip",
+  "zip_bytes": 241487762,
+  "zip_sha256": "52bc7a58e39cbe8b973a82868057431f4b645c325d4994d20f11531a875c9d46",
+  "internal_file_fixed": "EssentialityMatrices/01_corrected_logFCs.tsv",
+  "internal_file_actual": "EssentialityMatrices/01_corrected_logFCs.tsv",
+  "tsv_bytes": 108552286,
+  "tsv_sha256": "860a6052f6ee58e33b8d7efa32662600b43f631e9545b5804e0f6c35b2f71547"
+}

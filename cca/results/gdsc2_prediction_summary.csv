@@ -1,0 +1,13 @@
+dataset,model,direction,scope,R2
+gdsc2,frozen_OLS32,forward,all_entries,0.0687660630950685
+gdsc2,frozen_OLS32,forward,observed_entries,0.07418190844355887
+gdsc2,nested_CCA,forward,all_entries,0.06533819489397208
+gdsc2,nested_CCA,forward,observed_entries,0.07052006480384687
+gdsc2,nested_PCA,forward,all_entries,0.06477956426526099
+gdsc2,nested_PCA,forward,observed_entries,0.07017504157210264
+gdsc2,frozen_OLS32,reverse,all_entries,-0.04040792576107899
+gdsc2,frozen_OLS32,reverse,observed_entries,-0.04040792576107899
+gdsc2,nested_CCA,reverse,all_entries,0.0006299148902779717
+gdsc2,nested_CCA,reverse,observed_entries,0.0006299148902779717
+gdsc2,nested_PCA,reverse,all_entries,0.004273389185688425
+gdsc2,nested_PCA,reverse,observed_entries,0.004273389185688425

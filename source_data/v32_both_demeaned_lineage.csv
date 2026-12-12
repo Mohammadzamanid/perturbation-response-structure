@@ -1,0 +1,25 @@
+direction,lineage,score_energy
+forward,Bone,0.10547777655048485
+forward,Bowel,0.010299149336821078
+forward,Breast,-0.07306034337485445
+forward,CNS/Brain,0.03168263879571187
+forward,Esophagus/Stomach,0.0037224379903383342
+forward,Head and Neck,-0.01094236448491448
+forward,Lung,0.0013242518902345513
+forward,Lymphoid,0.021105406530032123
+forward,Ovary/Fallopian Tube,-0.01622761108946258
+forward,Pancreas,0.020043717539641626
+forward,Peripheral Nervous System,0.05802472292049943
+forward,Uterus,0.05933529852446162
+reverse,Bone,-0.2731484344131072
+reverse,Bowel,-0.08763863723948107
+reverse,Breast,-0.44518241827993554
+reverse,CNS/Brain,-0.2295204788971308
+reverse,Esophagus/Stomach,-0.157885002264752
+reverse,Head and Neck,-0.020433775410368504
+reverse,Lung,-0.22729058757517362
+reverse,Lymphoid,-0.2693859155499845
+reverse,Ovary/Fallopian Tube,-0.06821339947177818
+reverse,Pancreas,-0.2423551661317238
+reverse,Peripheral Nervous System,-0.2938052213451814
+reverse,Uterus,-0.3491376554050898

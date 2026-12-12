@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "20aeb5c43dbb1a781b89c37908ab2f12e60d830996152291c7e03ab572e33031",
+  "figshare_article_id": 6025238,
+  "figshare_version": 6,
+  "filename": "D2_Achilles_gene_dep_scores.csv",
+  "file_id": 11489669,
+  "metadata_size": 140008254,
+  "metadata_md5": "0a27af7890020e90809fb7b354c8cf94",
+  "download_url": "https://ndownloader.figshare.com/files/11489669",
+  "actual_sha256": "479466c7287b11207132ae41985ca97ddcd297dd3d94074aef7a41f6861430b5",
+  "implementation_patch": "v27.0.2_acquisition_only_reuse_locked_metadata",
+  "actual_bytes": 140008254,
+  "actual_md5": "0a27af7890020e90809fb7b354c8cf94"
+}

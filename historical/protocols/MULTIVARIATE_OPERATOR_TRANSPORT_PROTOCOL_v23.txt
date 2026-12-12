@@ -1,0 +1,99 @@
+MULTIVARIATE OPERATOR-TRANSPORT DIAGNOSTIC — v23
+Date: 2026-09-26
+Status: EXPLORATORY ANALYSIS LOCK, specified after v21 and before multivariate transport outcomes are inspected.
+
+PURPOSE
+v21 showed that the same 319 cell models measured on the same 5,202 reporter genes have:
+- high within-assay split-half reliability,
+- near-zero scalar broad-state alignment across DepMap CRISPR-KO and DRIVE shRNA,
+- near-zero gene-level and model-level raw profile concordance.
+
+v23 asks a narrower remaining question:
+Could a HIGHER-DIMENSIONAL, LINEAR, LOW-RANK transport map align the two assays even though their scalar broad states are nearly orthogonal?
+
+This is exploratory. It cannot rescue v16 or v18 and does not establish universal organizational identity.
+
+PINNED INPUTS
+DepMap Public 24Q4:
+- CRISPRGeneEffect.csv, Figshare file 51064667
+- Model.csv, file 51065297
+- AchillesCommonEssentialControls.csv, file 51063560
+- AchillesNonessentialControls.csv, file 51063566
+
+Project DRIVE:
+- DRIVE_ATARiS_data.rds
+- SHA-256 e4aa7dd7c54e8e7e6d032a96983915929c27d377ace4c3ce1da745e7d2f27184
+
+MATCHING
+Use exactly the v21 deterministic cell-line mapping and matched-gene construction:
+- same mapped ModelIDs;
+- nonmissing OncotreeLineage;
+- canonical gene symbols;
+- intersection of DepMap and DRIVE genes;
+- fixed essential/nonessential controls excluded;
+- >=95% finite coverage in BOTH assays.
+No outcome-based gene selection.
+
+OUTER EVALUATION
+Leave one cancer lineage out.
+All means, SDs, PCA bases, and linear maps are fit on training lineages only.
+
+PREPROCESSING WITHIN EACH OUTER FOLD
+For the exact matched reporter set:
+1. standardize each gene separately in each assay using training models only;
+2. held-out missing values -> training mean -> z=0;
+3. fit PCA separately to DepMap and DRIVE training matrices;
+4. fixed candidate PCA ranks: {1, 2, 4, 8, 16, 32};
+5. no rank selection is used for the main diagnostic: report the full rank curve.
+
+TRANSPORT MAP
+For each rank r:
+- source scores X_r = first r source-assay PCs;
+- target scores Y_r = first r target-assay PCs;
+- fit multivariate ordinary least squares with intercept on training models:
+      Y_r ~ X_r
+- predict held-out target scores;
+- reconstruct held-out target standardized gene profile from target PCA basis.
+Do this in BOTH directions:
+DepMap -> DRIVE
+DRIVE -> DepMap.
+
+PRIMARY DIAGNOSTIC METRICS AT EACH RANK
+1. entrywise held-out multivariate R2 over all held-out model x gene entries;
+2. median held-out model-wise Pearson profile correlation;
+3. median held-out target-PC score correlation across components;
+4. fraction of held-out models with positive profile correlation.
+
+NULL AT RANK 32
+For each outer fold, preserve source and target matrices but randomly permute the pairing of TRAINING model rows
+before fitting the source->target OLS map.
+Use 200 deterministic permutations, seed 20260926.
+Held-out pairings remain correct.
+Aggregate the same metrics across outer folds.
+This tests whether any rank-32 transport exceeds what is obtained by mapping unrelated training models.
+
+SHARED TRANSPORT RANK
+Exploratory definition:
+A rank r is "usefully transportable" only if BOTH directions show:
+- positive aggregate entrywise held-out R2;
+- median model-wise profile correlation > 0.20;
+- performance clearly above the rank-32 row-pairing null when r=32.
+This threshold is descriptive, not confirmatory.
+
+INTERPRETATION
+If low-rank maps yield substantial held-out transport despite scalar failure:
+- the assays may share a higher-dimensional organization obscured by different projections.
+
+If low-rank maps remain near zero/negative while within-assay structure is stable:
+- the measurement operators induce largely nontransportable response geometries at the tested scales.
+
+LIMITATIONS
+- linear maps only;
+- PCA is variance-maximizing, not biology-aware;
+- exclusion of control genes follows v21;
+- matched cell lines are cancer models, not all complex systems;
+- exploratory after v21.
+
+STOP RULE
+Do not add nonlinear neural networks, target/pathway selection, lineage-specific models, or hand-picked genes in v23.
+If linear low-rank transport fails, record the failure before considering any nonlinear follow-up.

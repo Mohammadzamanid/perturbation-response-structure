@@ -1,0 +1,109 @@
+FROZEN CROSS-REGIME GENERALIZATION PROTOCOL — v31
+Sanger Project Score CRISPR -> GDSC2 drug sensitivity
+Date frozen: 2026-09-27
+Status: FROZEN BEFORE INSPECTION OF GDSC2 NUMERICAL RESPONSE VALUES
+
+BACKGROUND
+v27 was a frozen prospective PASS for directional DepMap/Broad CRISPR -> Achilles RNAi transport.
+v28 then showed exploratory many-source-dimensional -> few-target-dimensional predictive compression.
+v29 replaced the Broad CRISPR source with Sanger Project Score while retaining Achilles RNAi, but was ABORTED /
+NON-EVALUABLE at its frozen feasibility gate before transport outcomes were computed.
+v30 was an outcome-blind feasibility scout for Sanger Project Score CRISPR -> GDSC2 pharmacologic response.
+
+BINDING v30 FEASIBILITY RESULT
+No drug-response values were loaded.
+Sanger uniquely mapped models=307; GDSC2 uniquely mapped=946; shared models=302; raw lineages=19;
+eligible lineages (>=5)=12; eligible models=286; distinct drugs=295;
+structural coverage >=80%=277, >=90%=165, >=95%=128. All v30 gates passed.
+
+SCIENTIFIC QUESTION
+Does a high-dimensional genetic perturbation state from independently generated Sanger CRISPR screens predict a
+distinct pharmacologic response regime (GDSC2) across held-out cancer lineages?
+
+PINNED SOURCE
+Wellcome Sanger Project Score essentiality_matrices.zip, internal file
+EssentialityMatrices/01_corrected_logFCs.tsv (CRISPRcleanR-corrected log-fold-change dependency matrix).
+
+PINNED TARGET
+GDSC2 release 8.5: GDSC2_fitted_dose_response_27Oct23.xlsx.
+Primary response variable FIXED NOW: LN_IC50.
+No AUC or Z_SCORE analysis is allowed in v31.
+
+MODEL UNIVERSE
+Reconstruct exactly the v30 deterministic mapping to DepMap ModelID:
+Sanger source labels via StrippedCellLineName/CellLineName/CCLEName;
+GDSC2 via SANGER_MODEL_ID, COSMIC_ID, CELL_LINE_NAME;
+unique mappings only; shared models only; nonmissing OncotreeLineage;
+eligible lineages have >=5 shared models. No manual aliases after target values are loaded.
+
+TARGET DRUG LOCK
+Include exactly the v30 structurally locked drugs with measurement-row coverage >=80% among eligible models.
+Expected count=277. No response-value/pathway/target/predictability selection.
+
+SOURCE GENE LOCK
+Canonical uppercase symbol, first duplicate only; exclude fixed common-essential/nonessential controls;
+require >=95% finite source values across locked eligible models and nonzero finite global SD;
+no target-dependent gene selection. The source-gene set is fixed across folds.
+If a locked source gene has zero/nonfinite training SD in any fold, ABORT/NON-EVALUABLE.
+
+TARGET AVAILABILITY LOCK AND MISSINGNESS
+Starting from the 277 outcome-blind structurally locked drugs, apply one frozen availability-only rule after loading
+LN_IC50: retain drugs with >=80% finite LN_IC50 across the 286 locked eligible models. This rule uses presence/absence
+only, not response magnitude. Require >=100 retained drugs or ABORT/NON-EVALUABLE.
+The retained target-drug set is fixed across all folds.
+Within each outer fold, each retained drug must have >=10 finite training values; otherwise ABORT/NON-EVALUABLE.
+Standardize using the finite training mean/SD. Missing train/test values -> training mean -> z=0.
+If training SD is zero/nonfinite for any retained target drug, ABORT/NON-EVALUABLE.
+
+OUTER VALIDATION
+Leave one eligible OncoTree lineage out. All standardization, PCA and regression are training-only.
+
+PRIMARY TRANSPORT
+Rank 32, both directions:
+A. Sanger CRISPR -> GDSC2 LN_IC50
+B. GDSC2 LN_IC50 -> Sanger CRISPR
+OLS with intercept: target PC scores ~ source PC scores.
+
+PRIMARY METRICS
+Pooled held-out entrywise R2; target PCA oracle R2; oracle-normalized efficiency eta=R2/oracle_R2;
+target-score energy recovery; median model-profile Pearson r.
+
+FORWARD PAIRING NULL
+999 deterministic permutations, seed 20260931. Permute target TRAINING model pairing within each fold.
+Held-out pairing stays correct. One-sided empirical p=(1+count(null>=observed))/1000.
+
+DIRECTIONAL LINEAGE TEST
+D_l = forward target-score energy recovery - reverse target-score energy recovery.
+Exact sign-flip test across the 12 locked eligible lineages.
+
+PRACTICAL EFFECT-SIZE THRESHOLD
+Freeze forward eta >=0.05. v27 CRISPR->RNAi eta was ~0.138; 0.05 is the minimum nontrivial cross-regime effect.
+
+PRIMARY SUCCESS REQUIRES ALL
+1. exact v30 model/lineage/drug locks reconstruct;
+2. >=140 eligible models and >=10 eligible lineages;
+3. the global finite-LN_IC50 target lock retains >=100 drugs and every outer fold supports the fixed source/target locks at rank>=32;
+4. forward pooled R2>0;
+5. forward pairing-null p<.01;
+6. forward eta>=.05;
+7. forward eta>reverse eta;
+8. median lineage D_l>0;
+9. exact one-sided lineage sign-flip p<.05.
+Any failed primary criterion => FAIL. Schema/rank/coverage failure => ABORTED/NON-EVALUABLE.
+No secondary can rescue primary.
+
+PREDECLARED SECONDARIES — RUN ONLY AFTER PRIMARY SAVE
+Equal-rank curve r={1,2,4,8,16,32}.
+Forward many-source->few-target grids for target ranks 4 and 8 with source ranks {1,2,4,8,16,32}.
+Report G4=E(32->4)-E(4->4), G8=E(32->8)-E(8->8), source rank reaching 90% of maximum positive E,
+compression ratio, and forward transported-target concentration C4 and C8.
+
+NO FLEXIBILITY
+No nonlinear models; no regularization tuning; no alternative response endpoint; no pathway/drug selection after
+outcomes; no target-dependent source-gene selection; no manual aliases; no alternative lineage threshold;
+no post-hoc rank selection; no threshold changes.
+
+INTERPRETATION
+PASS supports cross-regime directional transport from independent CRISPR perturbation geometry into pharmacologic
+response geometry. It does not prove universal organizational identity, universal coarse-graining, causality, clinical
+prediction, or a mechanistic drug-target explanation.

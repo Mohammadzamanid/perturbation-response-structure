@@ -1,0 +1,13 @@
+dataset,model,direction,scope,R2
+achilles,frozen_OLS32,forward,all_entries,0.022619610695752246
+achilles,frozen_OLS32,forward,observed_entries,0.022622138094159583
+achilles,nested_CCA,forward,all_entries,0.025187858183085332
+achilles,nested_CCA,forward,observed_entries,0.025189505842136528
+achilles,nested_PCA,forward,all_entries,0.022619610695752246
+achilles,nested_PCA,forward,observed_entries,0.022622138094159583
+achilles,frozen_OLS32,reverse,all_entries,0.0041780943396080295
+achilles,frozen_OLS32,reverse,observed_entries,0.00417896314604449
+achilles,nested_CCA,reverse,all_entries,0.008153037046134903
+achilles,nested_CCA,reverse,observed_entries,0.008153787375691501
+achilles,nested_PCA,reverse,all_entries,0.0027844218337467197
+achilles,nested_PCA,reverse,observed_entries,0.0027846138050038327

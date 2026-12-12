@@ -1,0 +1,41 @@
+THIRD-REGIME FEASIBILITY SCOUT v30
+Date: 2026-09-26
+Status: OUTCOME-BLIND SCHEMA/FEASIBILITY ONLY
+
+Context:
+- v27 frozen Achilles RNAi external validation PASSED.
+- v28 exploratory many-source -> few-target geometry completed.
+- v29 Sanger Project Score -> Achilles RNAi was ABORTED / NON-EVALUABLE at its frozen feasibility gate:
+  143 shared models (<150) and 8 eligible lineages (<10).
+- v29 numerical Sanger->Achilles transport outcomes were never computed.
+
+Purpose:
+Before freezing another confirmatory analysis, test whether a broader third intervention regime has enough
+model overlap and target dimensionality. Candidate: GDSC2 pharmacologic drug-sensitivity responses.
+
+This scout MUST NOT inspect LN_IC50, AUC, Z_SCORE, or any other numerical drug-response outcome.
+It may use only:
+- model/cell-line identifiers;
+- lineage metadata;
+- drug identifiers/names;
+- whether a drug-model measurement row exists.
+
+Candidate source:
+Locked Project Score v1 Sanger CRISPR matrix from v29, but source numerical values are not read here.
+Only the header/cell-line labels of 01_corrected_logFCs.tsv are read.
+
+Candidate target:
+GDSC2_fitted_dose_response_27Oct23.xlsx, release 8.5.
+Only identifier columns are read.
+
+Frozen feasibility criteria:
+1. >=150 unique Sanger-CRISPR/GDSC2 shared models with DepMap metadata.
+2. >=12 raw OncoTree lineages among shared models.
+3. after excluding lineages with <5 models, >=10 eligible lineages.
+4. >=140 eligible shared models after lineage-size filtering.
+5. >=100 distinct GDSC2 drugs measured in >=80% of eligible shared models.
+
+PASS => a new full v31 protocol may be frozen BEFORE any GDSC2 numerical response values are inspected.
+FAIL => do not lower these gates post hoc; move to a prospective matched experiment or a different predeclared regime.
+
+This feasibility scout does not alter v27/v28/v29 conclusions.

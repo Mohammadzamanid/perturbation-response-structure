@@ -1,0 +1,94 @@
+MATCHED-GENE CROSS-ASSAY OPERATOR DIAGNOSTIC — v21
+Date: 2026-09-25
+Status: EXPLORATORY ANALYSIS LOCK, specified after v18 failure and before matched-gene outcome inspection.
+
+PURPOSE
+Determine whether the near-zero DepMap-DRIVE broad-state alignment observed in v20 is mainly caused by:
+A) different reporter-gene universes / panel definitions, or
+B) a deeper perturbation-technology / measurement-operator mismatch.
+
+This is NOT a new confirmatory validation and cannot rescue v16 or v18.
+
+PINNED DATA
+DepMap Public 24Q4:
+- CRISPRGeneEffect.csv, Figshare file 51064667
+- Model.csv, Figshare file 51065297
+- AchillesCommonEssentialControls.csv, file 51063560
+- AchillesNonessentialControls.csv, file 51063566
+
+Project DRIVE:
+- DRIVE_ATARiS_data.rds
+- SHA-256 e4aa7dd7c54e8e7e6d032a96983915929c27d377ace4c3ce1da745e7d2f27184
+
+MODEL MAPPING
+Use the same deterministic DRIVE->DepMap ModelID mapping rule as v18:
+normalized exact match against StrippedCellLineName, CellLineName and CCLEName;
+ambiguous matches excluded; no manual aliases.
+
+MATCHED MODEL SET
+Intersection of mapped DRIVE ModelIDs and DepMap CRISPRGeneEffect ModelIDs.
+Require nonmissing OncotreeLineage.
+Lineages with fewer than 5 matched models remain in overall descriptive correlations but are excluded
+from lineage-centered inferential summaries.
+
+MATCHED GENE SET
+1. Canonicalize symbols by removing trailing " (Entrez)" from DepMap columns and uppercasing.
+2. Intersect DepMap and DRIVE gene symbols.
+3. Exclude fixed common-essential and nonessential control genes from the reporter set.
+4. Require >=95% finite values in BOTH assays across matched models.
+5. No effect-size, variance, pathway, significance, or outcome-based gene selection.
+
+PRIMARY DIAGNOSTIC CONSTRUCTION
+For each leave-one-lineage-out fold:
+- fit each matched reporter gene's mean and SD on TRAINING models separately within each assay;
+- z-score training and held-out models using training parameters;
+- impute missing held-out values to training mean => z=0;
+- broad matched-gene state = mean z-score across the EXACT SAME matched reporter genes in both assays.
+
+PRIMARY DIAGNOSTICS
+1. Same-model Pearson and Spearman correlation between DepMap and DRIVE matched-gene broad states.
+2. Correlation after within-lineage centering.
+3. Lineage-cluster bootstrap 95% CI for within-lineage correlation.
+4. Lineage-preserving permutation p-value for within-lineage correlation.
+5. Correlation between lineage mean matched-gene broad states.
+
+TECHNICAL-CONTROL RESIDUAL DIAGNOSTIC
+Within each assay, construct four independent control/QC features:
+- median common-essential score;
+- median nonessential-control score;
+- control separation;
+- reporter missing fraction.
+Fit broad matched-gene state ~ controls on TRAINING lineages only.
+Obtain held-out residual = observed broad state - predicted technical baseline.
+Compare same-model residuals across assays overall and after within-lineage centering.
+
+INTERNAL-RELIABILITY VS CROSS-ASSAY TEST
+Using 2,000 deterministic random 50/50 splits of the matched reporter genes:
+- within DepMap: correlate half-A broad state with half-B broad state;
+- within DRIVE: correlate half-A with half-B;
+- across assays: correlate DepMap half-A with DRIVE half-A, and half-B with half-B.
+This tests whether each assay has a stable global axis that nevertheless differs between assays.
+
+GENE-LEVEL OPERATOR ALIGNMENT
+For every matched reporter gene:
+- Pearson correlation of its cell-line profile between DepMap and DRIVE;
+- Spearman correlation;
+- within-lineage-centered Pearson correlation.
+Report median, IQR, fraction positive, fraction >0.3, fraction >0.5.
+
+MODEL-LEVEL PROFILE ALIGNMENT
+For every matched model:
+- Pearson correlation across matched genes between its DepMap and DRIVE standardized dependency profile.
+Report median, IQR, and distribution.
+
+INTERPRETATION
+Evidence for reporter-universe mismatch:
+- matched-gene broad-state alignment becomes materially stronger than v20.
+
+Evidence for deeper measurement-operator mismatch:
+- both assays show high internal split-half reliability,
+- but matched-gene cross-assay broad states remain weakly aligned,
+- technical-residual alignment remains weak,
+- and gene/model profile concordance is limited.
+
+No arbitrary threshold will be used to declare success/failure. v21 is diagnostic and effect-size driven.

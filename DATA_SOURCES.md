@@ -1,6 +1,6 @@
 # Input datasets, versions and access
 
-Use the exact original resources; do not substitute a newer quarterly release. The repository code license, when approved, does not relicense third-party data. The original source files and reconstructed full matrices are not part of this public-staging archive. Download them directly from their custodians under their applicable terms.
+Use the exact original resources; do not substitute a newer quarterly release. The repository code license, does not relicense third-party data. The original source files and reconstructed full matrices are not part of this release candidate. Download them directly from their custodians under their applicable terms.
 
 | Resource | Version/file | Source | Recorded lock |
 |---|---|---|---|
@@ -14,4 +14,8 @@ Use the exact original resources; do not substitute a newer quarterly release. T
 | GDSC2 | release 8.5, GDSC2_fitted_dose_response_27Oct23.xlsx, LN_IC50 | https://cog.sanger.ac.uk/cancerrxgene/GDSC_release8.5/GDSC2_fitted_dose_response_27Oct23.xlsx | SHA256 f950a7027be265f8a7a74220a27fd18cbd368485349bd8c2048e88bb1cd07560 |
 | PRISM feasibility only | 19Q4 metadata, file IDs 20237718, 20237715 | https://depmap.org/repurposing/ | no response values used |
 
-See DATA_RIGHTS.md for release-specific permissions and outstanding confirmations. No raw or derived data are included in the code-only staging package. For reconstruction, obtain the five files in the CCA workflow and place them in `cca/data`. Recover or regenerate the exact five v27/v31 lock CSVs, two primary JSONs, and input hash record as described in README. Recreate historical outputs using the original notebooks. The full private v0.8 archive is the retained reference; no public access is claimed for it.
+
+## Rights and acquisition
+Original inputs are obtained independently from the cited custodians. Project DRIVE v5 lists CC BY 4.0; attribute E. Robert McDonald, Antoine de Weck, Michael R Schlabach, Eric Billy, Konstantinos J Mavrakis and Gregory R Hoffman, DOI above. Attribute DepMap Public 24Q4 to Broad DepMap and cite its release DOI. The earlier review recorded CC BY 4.0 for that release; the exact deposit could not be reopened on 12 December 2026. Recheck release/file-specific conditions before distributing paired derived scores. DEMETER2 v6 exact licensing remains unverified. Sanger data use policy: https://depmap.sanger.ac.uk/documentation/data-usage-policy/ . Research use is permitted, but unrestricted redistribution is not established. This package excludes underlying matrices, model/feature locks and individual held-out CCA scores. No permission reply is claimed.
+
+For CCA reconstruction, regenerate the historical locks and complete frozen result JSONs using historical notebooks v21–v32 under their original paths; place the required locks and original_results files into cca/. The reduced figure JSONs here are not a substitute for complete frozen results. The exact ICLAC audit is a separately retained private input. Contact the corresponding authors to discuss access under provider terms.

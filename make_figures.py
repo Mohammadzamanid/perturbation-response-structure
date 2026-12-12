@@ -39,7 +39,11 @@ def lineage(ax,f,col,fw,rv):
  t=df(f).pivot(index='lineage',columns='direction',values=col); d=(t[fw]-t[rv]).sort_values();ax.scatter(d,np.arange(len(d)),color=colors[0]);ax.set_yticks(range(len(d)),d.index,fontsize=8);ax.axvline(0,color='gray',lw=.8);ax.set_xlabel('Forward minus reciprocal score recovery')
 def null(ax,file,col,obs):
  t=df(file)[col];ax.hist(t,bins=32,color='#a9bdc7',edgecolor='white');ax.axvline(obs,color=colors[1],lw=2);ax.set(xlabel='Held-out R² under shuffled training pairs',ylabel='Permutation count');ax.text(.97,.95,f'Observed R² = {obs:.5f}\nP = {(1+(t>=obs).sum())/(len(t)+1):.3f}',transform=ax.transAxes,ha='right',va='top')
-make('Figure_1',[scatter,rank1]);make('Figure_2',[lambda ax:bars(ax,A,'transport_efficiency',['CRISPR to RNAi','RNAi to CRISPR']),a4]);make('Figure_3',[lambda ax:bars(ax,G,'efficiency',['Genetic to drug','Drug to genetic']),g4]);make('Figure_4',[globalbar,lambda ax:lineage(ax,'v32_both_demeaned_lineage.csv','score_energy','forward','reverse')])
+if (S/'v21_same_models_matched_gene_states.csv').is_file():
+ make('Figure_1',[scatter,rank1])
+else:
+ print('Figure 1 omitted: regenerate local paired scores with historical v21; see README.')
+make('Figure_2',[lambda ax:bars(ax,A,'transport_efficiency',['CRISPR to RNAi','RNAi to CRISPR']),a4]);make('Figure_3',[lambda ax:bars(ax,G,'efficiency',['Genetic to drug','Drug to genetic']),g4]);make('Figure_4',[globalbar,lambda ax:lineage(ax,'v32_both_demeaned_lineage.csv','score_energy','forward','reverse')])
 # Archived original Figure 5 script, output to cca/deliverables.
 subprocess.run([sys.executable,str(R/'cca/make_figure.py')],check=True)
 import shutil
@@ -56,4 +60,4 @@ make('Supplementary_Figure_3',[lambda ax:heat(ax,'DepMap_to_AchillesRNAi'),lambd
 p=df('v31_SECONDARY_forward_per_PC.csv').sort_values('pc')
 def pc(ax):ax.scatter(p.pc,p.score_R2,color=colors[0]);ax.axhline(0,color='gray',lw=.8);ax.set(xlabel='Target PC',ylabel='Held-out PC score R²')
 def conc(ax):ax.plot(p.pc,p.positive_transport_weight.cumsum()/p.positive_transport_weight.sum(),'-o',ms=3,color=colors[0]);ax.set(xlabel='Target PCs included',ylabel='Cumulative positive transported variance',ylim=(0,1.05))
-make('Supplementary_Figure_5',[pc,conc]);make('Supplementary_Figure_6',[lambda ax:null(ax,'v32_target_demeaned_pairing_null.csv','null_R2',V['target_demeaned']['directions']['forward']['R2']),lambda ax:null(ax,'v32_both_demeaned_pairing_null.csv','null_R2',V['both_demeaned']['directions']['forward']['R2'])]);print('Generated 11 figure sets in',O)
+make('Supplementary_Figure_5',[pc,conc]);make('Supplementary_Figure_6',[lambda ax:null(ax,'v32_target_demeaned_pairing_null.csv','null_R2',V['target_demeaned']['directions']['forward']['R2']),lambda ax:null(ax,'v32_both_demeaned_pairing_null.csv','null_R2',V['both_demeaned']['directions']['forward']['R2'])]);print('Generated figure sets in',O,'(11 with local paired scores; otherwise 10)')

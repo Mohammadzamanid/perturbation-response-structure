@@ -1,20 +1,19 @@
-# Keep provider and derived data out of Git until release review.
-cca/data/**
-cca/locks/**
-cca/results/**
-cca/original_results/**
-source_data/**
-figures/**
+# Keep local provider files and regenerated data out of Git.
+cca/data/*
+!cca/data/README.md
+cca/locks/
+cca/original_results/
+source_data/v21_same_models_matched_gene_states.csv
+**/Cell_Line_ICLAC_v14_Private_Audit.tsv
+**/provider_cache/
+figures/
+cca/deliverables/*
+!cca/deliverables/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.env
 *.npz
 *.rds
 *.xlsx
 *.zip
-*.parquet
-*.tsv
-*.csv
-!SOURCE_DATA_INDEX.csv
-.env
-.venv/
-__pycache__/
-*.pyc
-.ipynb_checkpoints/

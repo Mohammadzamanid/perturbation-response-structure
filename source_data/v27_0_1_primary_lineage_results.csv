@@ -1,0 +1,35 @@
+direction,lineage,score_energy_recovery
+DepMap_to_AchillesRNAi,Bone,0.04707666398466137
+DepMap_to_AchillesRNAi,Bowel,0.09973962744772091
+DepMap_to_AchillesRNAi,Breast,0.08159175391187934
+DepMap_to_AchillesRNAi,CNS/Brain,0.14110635641140834
+DepMap_to_AchillesRNAi,Esophagus/Stomach,0.06015809922274107
+DepMap_to_AchillesRNAi,Head and Neck,0.21319574361264615
+DepMap_to_AchillesRNAi,Kidney,0.20240285028215133
+DepMap_to_AchillesRNAi,Liver,0.053127871336470234
+DepMap_to_AchillesRNAi,Lung,0.0987915564833245
+DepMap_to_AchillesRNAi,Lymphoid,0.35931432921480233
+DepMap_to_AchillesRNAi,Myeloid,0.3287007183855758
+DepMap_to_AchillesRNAi,Ovary/Fallopian Tube,0.1117064432552557
+DepMap_to_AchillesRNAi,Pancreas,0.08670549901401503
+DepMap_to_AchillesRNAi,Prostate,0.10679345731728862
+DepMap_to_AchillesRNAi,Skin,0.11773935075669306
+DepMap_to_AchillesRNAi,Soft Tissue,0.16577248645100717
+DepMap_to_AchillesRNAi,Uterus,-0.028531727536292406
+AchillesRNAi_to_DepMap,Bone,-0.20691577191221788
+AchillesRNAi_to_DepMap,Bowel,0.1168852581749974
+AchillesRNAi_to_DepMap,Breast,0.005758577901714634
+AchillesRNAi_to_DepMap,CNS/Brain,-0.03432298336662987
+AchillesRNAi_to_DepMap,Esophagus/Stomach,-0.10443867303556686
+AchillesRNAi_to_DepMap,Head and Neck,0.01778732126023097
+AchillesRNAi_to_DepMap,Kidney,0.11347346407022674
+AchillesRNAi_to_DepMap,Liver,0.031633279447373264
+AchillesRNAi_to_DepMap,Lung,-0.008778419183959052
+AchillesRNAi_to_DepMap,Lymphoid,0.16908342925556752
+AchillesRNAi_to_DepMap,Myeloid,0.191827966894086
+AchillesRNAi_to_DepMap,Ovary/Fallopian Tube,0.07352756068525768
+AchillesRNAi_to_DepMap,Pancreas,0.00021085780287544154
+AchillesRNAi_to_DepMap,Prostate,0.0262703181132804
+AchillesRNAi_to_DepMap,Skin,0.041007303069582224
+AchillesRNAi_to_DepMap,Soft Tissue,0.19256477153477747
+AchillesRNAi_to_DepMap,Uterus,-0.10037107567226933

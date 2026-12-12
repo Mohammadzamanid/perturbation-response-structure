@@ -1,20 +1,20 @@
 # Shared structure across genetic and pharmacological measures of cancer-cell vulnerability
 
-Private staging repository for the Communications Biology manuscript (v0.8). Not a public release, DOI or assertion of journal acceptance.
+**Version 0.8.6-rc2 — submission/reviewer staging; not yet a published or DOI-registered release.** Companion to manuscript v0.8.6 and Supplementary Information v0.8.5.
 
-Original analysis software is licensed under MIT, as approved by the author. Third-party inputs and outputs derived from those inputs are not relicensed. See [DATA_RIGHTS.md](DATA_RIGHTS.md).
+This archive contains original software, research protocols, exact data provenance and independent aggregate statistical outputs for the main and supplementary figures and the retrospective ICLAC-exclusion test. It excludes the original experimental response matrices, individual paired susceptibility scores (Figure 1a), individual canonical scores, full cell/gene/drug selection tables and private ICLAC audit. The original scientific results have not been altered. See DATA_SOURCES.md, DATA_RIGHTS.md and LICENSE_SCOPE.md.
 
-## Reproduction status
+## Verify and plot
 
-The archived v0.8 package reproduced all five main and six supplementary figure sets and independently reran the CCA analysis. This code-only staging tree does not contain that archive's original numerical outputs, feature/model locks, assay matrices or cached CCA inputs. Those files remain in the private project archive pending release review. Running the code requires acquiring the pinned inputs and restoring/rebuilding the locks and result tables as specified below. No new scientific run or public DOI is claimed by this commit.
+1. Install the pinned packages in `cca/requirements.txt` in a clean Python environment (Python 3.12 used in the original CCA audit).
+2. Run `python checks/verify_release.py` from this root before creating local data or plots.
+3. Run `python make_figures.py`. Without the local Figure 1a score file, the script intentionally omits Figure 1 and generates the other ten original figure sets; no fabricated data are substituted. The rank curve in Figure 1b remains available in `source_data/v24_oracle_normalized_transport.csv`.
+4. To reproduce Figure 1, rerun the historical v21 matched-gene notebook on the exact DepMap/DRIVE inputs and copy its `v21_same_models_matched_gene_states.csv` into `source_data/` locally. The plotting function uses only the `depmap_broad` and `drive_broad` columns. Do not commit this local file. `python make_figures.py` then plots all eleven figure sets. These plotting operations do not refit models.
 
-- `historical/notebooks/`: original output-cleared v21–v33 analysis notebooks, with their original Colab paths. v27.0.2 and v31 are the frozen primary validations; v28/v32 are retrospective diagnostics, v29/v33 are feasibility-only routes. Earlier Feng/v16/v17/v18 notebooks remain in the private full archive pending review of embedded source-derived panels.
-- `cca/`: original CCA analysis, nested prediction, rank-order checks and matrix reconstruction code. The CCA analysis is retrospective and not a new independent biological validation.
-- `checks/`: integrity and numerical verification scripts.
-- `make_figures.py`: generates the manuscript's figure sets using archived/recomputed tables indexed in `SOURCE_DATA_INDEX.csv`.
+## Scientific refitting and reviewer access
 
-## Running after access to inputs
+Obtain the exact provider inputs from DATA_SOURCES.md, check the hashes, and use historical notebooks in dependency order (v21 → v23 → v24 → v25; v27.0.2 → v28; v30 → v31 → v32). The CCA scripts need the original locks and full frozen JSONs, not the reduced plot-only summaries. Regenerate those files through the historical notebooks or request permitted supporting files from the corresponding authors. `checks/check_raw.py` checks the pinned assay inputs and `checks/verify_outputs.py` checks the full original archive, not the reduced plot package. The sensitivity script requires the original archive and exact exclusion audit, both retained separately. The sensitivity script preserves the historical Colab paths; set ICLAC_INPUT to the folder containing checksum-valid authorized local inputs. See REVIEWER_ACCESS.md for access details and limitations. Full raw-to-result execution of this reduced package was not independently repeated; the original CCA and ICLAC refits were performed separately.
 
-Use Python 3.12 and `pip install -r cca/requirements.txt`. Obtain the exact releases in [DATA_SOURCES.md](DATA_SOURCES.md). Historical Colab notebooks can recreate the model, gene and drug locks in their original result directories. For CCA, place the five required provider files in `cca/data/`, the v27 and v31 lock CSVs in `cca/locks/`, the two frozen primary JSONs in `cca/original_results/`, and the input hash JSON in `cca/results/`. These are not currently bundled. See the reconstruction notes in `DATA_SOURCES.md`. Run `python checks/check_raw.py` first, then `cd cca && python prepare_data.py && python run_cca.py && python check_rank_order.py && python make_figure.py`. To regenerate the original main and supplementary plots, restore the required derived tables from the private archive or reproduce them with the historical notebooks, then execute `python checks/verify_outputs.py` and `python make_figures.py` from the root. Do not infer the archive contains any missing files from the existence of these scripts.
+## License and attribution
 
-The full v0.8 private archive contains the additional earlier notebooks, frozen protocols, locks, derived outputs, and original reproducibility audit. The exact publication package will be defined after data-rights review. The repository must remain private until the publication checklist is cleared.
+MIT for author-owned original software and associated software documentation; CC BY 4.0 for author-owned independent research documentation. See LICENSE_SCOPE.md and RELEASE_INVENTORY.tsv for the file-level scopes. Numerical outputs are identified separately; no blanket license is asserted over upstream data or derived source data. Provider replies are not a universal prerequisite for submission; actual access limitations must be disclosed to editors. Confirm ownership and applicable conditions before public deposition.

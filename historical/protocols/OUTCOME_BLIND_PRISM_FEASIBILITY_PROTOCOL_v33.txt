@@ -1,0 +1,54 @@
+OUTCOME-BLIND INDEPENDENT-PHARMACOLOGY FEASIBILITY PROTOCOL — v33
+Date frozen: 2026-09-27
+Status: SCHEMA/FEASIBILITY ONLY; PRISM RESPONSE VALUES MUST NOT BE LOADED.
+
+BACKGROUND
+v31 prospectively passed Sanger Project Score CRISPR -> GDSC2 pharmacologic transport.
+v32 showed that broad global susceptibility explains an important part of that effect, but a small statistically robust
+directional multivariate component survives target demeaning and both-side demeaning.
+
+KEY REMAINING THREAT
+Project Score and GDSC are both Sanger-linked resources. Shared cell-line handling, institutional context, or related
+processing could contribute to the cross-regime signal.
+
+PURPOSE
+Test whether there is sufficient overlap to pre-register an independent pharmacology replication using Broad PRISM.
+This v33 scout is outcome-blind: it must not load the PRISM log-fold-change response matrix.
+
+PINNED CANDIDATE TARGET RESOURCE
+Broad DepMap PRISM Repurposing Primary Screen 19Q4.
+Public DepMap page describes 4,518 compounds screened across 578 or 562 cell lines.
+Use exactly:
+- cell-line metadata: primary-screen-cell-line-info.csv, Figshare file ID 20237718
+- collapsed treatment metadata: primary-screen-replicate-collapsed-treatment-info.csv, Figshare file ID 20237715
+Do NOT download the response matrix in v33.
+
+PINNED SOURCE
+Sanger Project Score source already locked in v29:
+essentiality_matrices.zip
+Internal file: EssentialityMatrices/01_corrected_logFCs.tsv
+Read ONLY the header/cell-line labels in v33; do not load numerical CRISPR outcomes.
+
+MODEL MAPPING
+- PRISM depmap_id is primary identity when available.
+- Otherwise exact normalized ccle_name may be mapped to DepMap Model.csv.
+- Source Sanger labels map exactly as in v29/v31 using DepMap metadata.
+- unique mappings only.
+- require nonmissing OncotreeLineage.
+- PRISM rows failing STR profiling are excluded when passed_str_profiling is available.
+
+FEASIBILITY GATES
+PASS requires ALL:
+1. >=180 shared Sanger-source / PRISM-primary models.
+2. >=15 raw OncoTree lineages among shared models.
+3. after excluding lineages with <5 models, >=10 eligible lineages.
+4. >=160 eligible shared models.
+5. >=3000 distinct collapsed PRISM treatment conditions in the treatment metadata.
+
+No outcome response values are needed for these gates.
+If FAIL: do not weaken gates post hoc.
+If PASS: freeze a full v34 protocol BEFORE downloading/reading PRISM response values.
+
+INTERPRETATION
+v33 PASS only means the independent-Broad pharmacology replication is feasible.
+It is not evidence for transport.

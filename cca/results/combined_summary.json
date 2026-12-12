@@ -1,0 +1,16 @@
+[
+  {
+    "dataset": "achilles",
+    "heldout_mode_r": [
+      0.6228687158648419
+    ],
+    "first_mode_p_holm": 0.002
+  },
+  {
+    "dataset": "gdsc2",
+    "heldout_mode_r": [
+      0.34454469128944826
+    ],
+    "first_mode_p_holm": 0.002
+  }
+]

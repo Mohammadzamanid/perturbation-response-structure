@@ -1,0 +1,17 @@
+{
+  "CRISPRGeneEffect.csv": {
+    "md5": "6edf7ade09b9b34199210b559d4745d3",
+    "bytes": 428678699
+  },
+  "D2_Achilles_gene_dep_scores.csv": {
+    "md5": "0a27af7890020e90809fb7b354c8cf94",
+    "bytes": 140008254
+  },
+  "01_corrected_logFCs.tsv": {
+    "sha256": "860a6052f6ee58e33b8d7efa32662600b43f631e9545b5804e0f6c35b2f71547",
+    "bytes": 108552286
+  },
+  "GDSC2_fitted_dose_response_27Oct23.xlsx": {
+    "sha256": "f950a7027be265f8a7a74220a27fd18cbd368485349bd8c2048e88bb1cd07560"
+  }
+}

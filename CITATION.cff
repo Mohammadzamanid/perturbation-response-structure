@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these companion research materials, please cite this version and the associated manuscript when available."
+title: "Shared structure across genetic and pharmacological measures of cancer-cell vulnerability: computational reproducibility materials"
+type: software
+version: 0.8.6-rc2
+authors:
+  - family-names: Zamani
+    given-names: Mohammad Ali
+  - family-names: Bourbour
+    given-names: Mahsa
+  - family-names: Vahabie
+    given-names: Abdol-Hossein
+  - family-names: Hossein-khannazer
+    given-names: Nikoo
+repository-code: "https://github.com/Mohammadzamanid/perturbation-response-structure"

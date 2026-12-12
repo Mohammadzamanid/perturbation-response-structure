@@ -1,0 +1,18 @@
+{
+  "v31_forward_R2": 0.06876606309506872,
+  "global_only_R2": 0.01988467383642012,
+  "target_demeaned": {
+    "directions": {
+      "forward": {
+        "R2": 0.004538471603080851
+      }
+    }
+  },
+  "both_demeaned": {
+    "directions": {
+      "forward": {
+        "R2": 0.0051230129673464075
+      }
+    }
+  }
+}

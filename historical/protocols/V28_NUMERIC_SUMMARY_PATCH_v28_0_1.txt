@@ -1,0 +1,22 @@
+V28.0.1 NUMERIC-SUMMARY-ONLY PATCH
+Date: 2026-09-26
+
+Observed error:
+TypeError: pandas groupby mean attempted to aggregate the string lineage column.
+
+Failure location:
+After the source-target rank grid and per-fold singular-value/operator geometry had already been computed,
+while creating the descriptive operator-geometry summary table.
+
+Original line:
+summary=op.groupby("direction").agg(["mean","std"]).reset_index()
+
+Patched line:
+numeric_cols = [c for c in op.columns if c not in ["direction", "lineage"]]
+summary = op.groupby("direction")[numeric_cols].agg(["mean","std"]).reset_index()
+
+Scientific protocol unchanged.
+Frozen v28 protocol SHA256:
+bd387adfde89abe61ef8b8cb6a5c290a87ea77a700358a12442953c58716c93d
+
+No scientific outcome definition, rank, model, gene/sample lock, threshold, or interpretation rule changed.

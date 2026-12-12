@@ -1,0 +1,1 @@
+verified_statistics.json = independent numerical checks of archived outputs. fresh_cca_rerun.json = actual fresh locked-matrix CCA execution, not a new cohort. archived_cca_integrity.json = verification of all 41 files in original private archive. The archived cca/SHA256SUMS.json records the private original; the root manifest records the staged package.

@@ -1,0 +1,91 @@
+OPERATOR COMPRESSION GEOMETRY DIAGNOSTIC — v28
+Date frozen: 2026-09-26
+Status: EXPLORATORY GEOMETRY DIAGNOSTIC, specified after the frozen v27 primary PASS and before v28 outcomes.
+
+PURPOSE
+v27 prospectively replicated directional transport from DepMap CRISPR into Achilles RNAi:
+forward oracle-normalized efficiency ~0.138 vs reverse ~0.030, pairing-null p=.001,
+exact lineage directionality p~5.34e-05, and C4~0.707.
+
+A notable pattern is that the separate equal-rank curve is weak/negative at ranks 1-4,
+while the rank-32 map places most positive transported target variance in the first four Achilles target PCs.
+This suggests a specific geometric hypothesis:
+information distributed across a higher-dimensional CRISPR source state may collapse into a lower-dimensional RNAi target subspace.
+
+v28 tests this "many-source-dimensions -> few-target-dimensions" geometry directly.
+It is exploratory and cannot alter the binding v27 PASS.
+
+DATA AND LOCKS
+Use exactly:
+- DepMap Public 24Q4 CRISPRGeneEffect.csv, verified MD5 6edf7ade09b9b34199210b559d4745d3.
+- DEMETER2 v6 D2_Achilles_gene_dep_scores.csv, verified MD5 0a27af7890020e90809fb7b354c8cf94.
+- v27 exact reporter gene lock.
+- v27 exact model/lineage lock.
+No remapping, gene re-selection, lineage re-selection, or coverage changes.
+
+OUTER VALIDATION AND PREPROCESSING
+Identical to v27:
+- leave one locked eligible lineage out;
+- training-only gene standardization in each assay;
+- missing held-out values -> training mean -> z=0;
+- separate training-only PCA bases;
+- maximum PCA rank 32;
+- OLS with intercept.
+
+FIXED SOURCE/TARGET RANK GRID
+source ranks Rs = {1,2,4,8,16,32}
+target ranks Rt = {1,2,4,8,16,32}
+
+For every direction and every (Rs,Rt):
+- fit OLS from first Rs source PCs to first Rt target PCs on training models;
+- predict held-out target scores;
+- calculate pooled zero-baseline target-score energy recovery:
+    E(Rs,Rt)=1-SSE(Y_target_scores,Pred)/sum(Y_target_scores^2)
+- calculate pooled target-score correlation, variance-weighted by target PCA variance;
+- reconstruct the Rt-dimensional target subspace into gene space and calculate held-out entrywise R2;
+- calculate target oracle R2 at Rt and oracle-normalized efficiency.
+
+PRIMARY GEOMETRY CONTRASTS (descriptive; no pass/fail)
+For each direction:
+1. E(32,4): recovery of first four target PCs from the full 32-D source representation.
+2. E(4,4): recovery of first four target PCs from only first four source PCs.
+3. Distributed-source gain:
+      G4 = E(32,4) - E(4,4).
+4. Source rank required to reach 90% of max E(Rs,4), among the fixed Rs grid,
+   only when max E(Rs,4)>0.
+5. Compression ratio at target-4:
+      CR4 = required_source_rank_90 / 4.
+   CR4>1 indicates that a low-dimensional target subspace depends on higher-dimensional source information.
+
+FULL OPERATOR GEOMETRY
+For the rank-32 map within each training fold:
+- whiten source PC scores by training source PC SD;
+- whiten target PC scores by training target PC SD;
+- fit OLS in whitened coordinates;
+- remove intercept and compute singular values of the 32x32 transport matrix;
+- normalize squared singular values to probabilities p_i;
+- effective operator rank = exp(-sum p_i log p_i);
+- report fraction of operator energy in first 1,2,4,8,16 singular modes.
+Average descriptively across outer folds.
+
+DIRECTIONAL PREDICTION
+If the coarse-graining interpretation is correct, the forward DepMap->Achilles direction should show:
+- positive E(32,4);
+- G4 > 0;
+- required source rank for target-4 greater than 4;
+- a compact transport operator relative to the 32-D ambient source space.
+The reverse direction is expected to show weaker target-4 recovery and/or weaker compression structure.
+
+NO NEW FLEXIBILITY
+No nonlinear models.
+No regularization tuning.
+No alternate PCA ranks beyond the fixed grid.
+No pathway/gene selection.
+No lineage-specific maps.
+No post-hoc component exclusion.
+No use of v28 to redefine v27 success.
+
+INTERPRETATION
+v28 can clarify whether the replicated directionality resembles an information coarse-graining:
+high-dimensional source coordinates mapping into a smaller transportable target subspace.
+It cannot prove biological coarse-graining, organizational identity, or universality across complex systems.

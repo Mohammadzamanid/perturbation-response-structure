@@ -1,0 +1,18 @@
+V25.0.1 ACQUISITION-ONLY PATCH
+Date: 2026-09-26
+
+Observed failure:
+wget to legacy Figshare hostname ndownloader.figshare.com/files/51064667 returned a non-zero HTTP status.
+
+Patch scope:
+- use Figshare's canonical public download form first:
+  https://figshare.com/ndownloader/files/51064667
+- retain legacy hostname as fallback;
+- use requests with retries and browser-like headers;
+- validate exact expected byte size and MD5 before use;
+- cache the verified 429 MB CRISPRGeneEffect.csv in:
+  MyDrive/DRIVE_FROZEN_V18/data/CRISPRGeneEffect.csv
+- copy the verified cached file to Colab local disk for faster reads.
+
+Scientific analysis is unchanged.
+No v25 numerical outcomes were inspected before this patch.

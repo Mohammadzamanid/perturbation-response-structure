@@ -1,0 +1,10 @@
+{
+  "forward": {
+    "transport_efficiency": 0.13800615942900693,
+    "transport_R2": 0.022619610695750914
+  },
+  "reverse": {
+    "transport_efficiency": 0.029805464416074963,
+    "transport_R2": 0.004178094339607363
+  }
+}

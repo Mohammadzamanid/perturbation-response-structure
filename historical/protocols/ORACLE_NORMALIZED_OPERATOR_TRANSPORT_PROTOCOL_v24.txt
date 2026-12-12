@@ -1,0 +1,79 @@
+ORACLE-NORMALIZED OPERATOR-TRANSPORT DIAGNOSTIC — v24
+Date: 2026-09-26
+Status: EXPLORATORY ANALYSIS LOCK, specified after v23 and before oracle-normalized outcomes are inspected.
+
+PURPOSE
+v23 found asymmetric linear low-rank transport:
+DepMap->DRIVE is modestly predictive at ranks 8-32; DRIVE->DepMap is above pairing null but has near-zero/negative full-matrix R2.
+
+v24 tests whether this asymmetry is mainly caused by DIFFERENT TARGET LOW-RANK RECONSTRUCTION CEILINGS
+or reflects genuine directional information asymmetry.
+
+This is exploratory and cannot rescue any failed frozen primary.
+
+DATA AND MATCHING
+Use exactly the v23 data sources, deterministic cell-line mapping, matched-model set construction,
+matched-gene set, control exclusions, coverage threshold, outer leave-one-lineage-out folds,
+per-assay training-only standardization, separate PCA bases, and rank set:
+{1, 2, 4, 8, 16, 32}.
+
+TRANSPORT MAP
+Exactly the v23 OLS map in both directions:
+source PC scores -> target PC scores, fit on training lineages only.
+
+NEW ORACLE-NORMALIZED METRICS
+For every fold, direction, and rank r:
+
+1. TARGET PCA ORACLE RECONSTRUCTION
+Use the TRUE held-out target PC scores at rank r and the training target PCA basis to reconstruct the held-out target matrix.
+This is the best reconstruction available within that fixed target PCA subspace.
+
+2. ORACLE ENTRYWISE R2
+R2_oracle(r) of the oracle reconstruction against the full held-out standardized target matrix.
+
+3. TRANSPORT ENTRYWISE R2
+R2_transport(r), exactly analogous to v23.
+
+4. TRANSPORT EFFICIENCY
+efficiency(r) = R2_transport(r) / R2_oracle(r), provided R2_oracle(r) > 0.
+This estimates the fraction of available rank-r target reconstruction captured by cross-assay transport.
+
+5. TARGET SCORE ENERGY RECOVERY
+For held-out target scores Y_r and predicted target scores P_r:
+energy_recovery = 1 - sum((Y_r-P_r)^2) / sum(Y_r^2).
+The zero-score predictor is the natural baseline because PCA is centered on training data.
+
+6. VARIANCE-WEIGHTED COMPONENT CORRELATION
+For each PC j <= r:
+corr_j = corr(actual held-out target PC_j, predicted PC_j).
+Weight corr_j by the training target PCA explained_variance_[j].
+Report weighted mean correlation.
+
+7. TARGET CUMULATIVE PCA VARIANCE
+Training target PCA cumulative explained-variance ratio at rank r, averaged across outer folds.
+
+8. TARGET EFFECTIVE RANK
+Using the first 32 training target PCA explained-variance ratios:
+effective_rank = exp(-sum p_j log p_j), with p normalized within the first 32.
+Report mean across folds for each target assay.
+
+DIRECTIONAL INTERPRETATION
+A. If raw R2 asymmetry largely disappears after oracle normalization:
+   directionality was mainly caused by different target compressibility/variance spectra.
+B. If DepMap->DRIVE remains much more efficient than DRIVE->DepMap:
+   evidence favors genuine directional operator information asymmetry.
+
+NO NEW FLEXIBILITY
+- no new ranks;
+- no nonlinear models;
+- no regularization tuning;
+- no target/pathway/gene selection;
+- no lineage-specific maps;
+- no choosing a preferred metric after seeing outcomes.
+
+OUTPUT
+A rank-by-direction table containing:
+direction, rank, transport_R2, oracle_R2, efficiency, score_energy_recovery,
+weighted_PC_corr, target_cumulative_variance.
+
+Also output the two target effective ranks and a concise checkpoint.

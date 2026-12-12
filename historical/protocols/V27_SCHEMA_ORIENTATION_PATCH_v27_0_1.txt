@@ -1,0 +1,29 @@
+V27.0.1 SCHEMA/ORIENTATION-ONLY IMPLEMENTATION PATCH
+Date: 2026-09-26
+
+Original frozen scientific protocol SHA-256:
+20aeb5c43dbb1a781b89c37908ab2f12e60d830996152291c7e03ab572e33031
+
+Observed original v27 implementation output BEFORE any PCA/OLS/transport analysis:
+- n_target_rows_raw = 16,755
+- n_target_rows_mapped = 0
+- n_shared_models = 0
+- feasible = false
+
+Diagnosis:
+D2_Achilles_gene_dep_scores.csv is structurally stored with genes on rows and cell lines on columns,
+whereas the v27 implementation assumed cell lines on rows and genes on columns.
+
+Patch:
+- inspect row/column LABEL overlap with the already-frozen essential/nonessential control-gene sets;
+- deterministically orient the matrix to models x genes;
+- canonicalize gene columns only after orientation;
+- preserve all scientific mapping, filtering, validation, null, rank, effect-size and success rules unchanged.
+
+No numerical Achilles dependency outcome was used to choose or tune the patch.
+The original aborted schema result remains part of the audit trail.
+The patched implementation writes v27_0_1-prefixed schema/result files.
+
+Interpretation:
+Original v27 implementation = NON-EVALUABLE due mechanical schema/orientation error.
+v27.0.1 = implementation correction of the same frozen scientific protocol, permissible before numerical outcome analysis.

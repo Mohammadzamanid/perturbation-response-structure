@@ -1,0 +1,1 @@
+Locked assay matrices are not redistributed. Obtain provider files as described in ../../DATA_SOURCES.md, verify with ../../checks/check_raw.py, and reconstruct using ../prepare_data.py. The original private archive contains the locked matrices.

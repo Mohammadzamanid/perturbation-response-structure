@@ -1,0 +1,156 @@
+FROZEN EXTERNAL VALIDATION PROTOCOL — ACHILLES RNAi v27
+Date frozen: 2026-09-26
+Status: FROZEN BEFORE INSPECTION OF ACHILLES RNAi NUMERICAL OUTCOMES
+
+SCIENTIFIC MOTIVATION
+Discovery sequence:
+- v21: matched-gene scalar DepMap CRISPR-KO vs DRIVE shRNA states were nearly orthogonal.
+- v23/v24: a higher-dimensional linear transport map nevertheless carried modest, strongly directional information,
+  with DepMap->DRIVE stronger than DRIVE->DepMap even after oracle normalization.
+- v25: forward transportable variance was concentrated in a restricted, relatively early DRIVE target-PC subspace.
+
+v27 is the first frozen external test of that directional transport/subspace prediction in a DIFFERENT RNAi screen:
+Broad Project Achilles RNAi processed separately with DEMETER2.
+
+This is NOT a rescue of v16/v18 and does not change any earlier frozen verdict.
+
+PINNED TARGET DATASET
+Dataset: DEMETER2 Data v6, Project Achilles RNAi-only gene dependency scores.
+Figshare article: 6025238, version 6.
+Exact target filename: D2_Achilles_gene_dep_scores.csv.
+The exact file ID / byte size / checksum may be resolved from Figshare metadata at acquisition time,
+but the article version and filename are frozen now.
+Do NOT substitute D2_combined, D2_DRIVE, Marcotte, another DEMETER2 version, or another processing.
+
+PINNED SOURCE DATASET
+DepMap Public 24Q4 v1 CRISPRGeneEffect.csv already cached and verified:
+bytes = 428678699
+MD5 = 6edf7ade09b9b34199210b559d4745d3
+
+METADATA / CONTROLS
+Use the same DepMap 24Q4 Model.csv, AchillesCommonEssentialControls.csv,
+and AchillesNonessentialControls.csv already used in v16-v25.
+
+MODEL MAPPING
+Use deterministic exact mapping only:
+- direct ModelID if already present;
+- otherwise normalized exact keys from StrippedCellLineName, CellLineName, and CCLEName,
+  including the CCLEName prefix before "_".
+Ambiguous or unmatched names are excluded.
+No manual aliases after numerical target values are available.
+
+GENE MAPPING
+- canonical symbol = uppercase(trim(symbol before " (Entrez)" when present)).
+- duplicate canonical genes: retain first occurrence only.
+- matched reporter universe = intersection of CRISPR and Achilles RNAi genes,
+  excluding the fixed common-essential and nonessential control sets.
+- require >=95% finite values in BOTH assays across initially matched models.
+- no effect-size, variance, pathway, significance, or biological-annotation selection.
+
+FEASIBILITY GATES
+Abort as NON-EVALUABLE if any:
+- <250 matched models;
+- <15 nonmissing cancer lineages;
+- <2000 matched reporter genes after the fixed coverage rule.
+Lineages with <5 matched models are excluded from outer lineage validation.
+After that exclusion, require >=12 eligible lineages or abort.
+
+OUTER VALIDATION
+Leave one eligible cancer lineage out.
+All standardization, PCA, and transport maps are fit on training lineages only.
+
+PREPROCESSING
+Within each outer fold and assay:
+1. standardize each matched reporter gene using training mean/SD;
+2. held-out missing -> training mean -> z=0;
+3. fit a separate PCA to each assay on training models;
+4. fixed primary rank = 32;
+5. no rank optimization.
+
+TRANSPORT MAP
+At rank 32, fit multivariate ordinary least squares with intercept:
+target_PC_scores ~ source_PC_scores.
+Evaluate both:
+A. DepMap CRISPR -> Achilles RNAi
+B. Achilles RNAi -> DepMap CRISPR
+
+PRIMARY METRICS
+For each direction:
+- pooled held-out entrywise R2 against full standardized target matrix;
+- target PCA oracle reconstruction R2;
+- oracle-normalized transport efficiency = transport_R2 / oracle_R2 when oracle_R2 > 0;
+- held-out target-score energy recovery:
+    1 - SSE(actual target PC scores, predicted target PC scores) / sum(actual target PC scores^2);
+- median held-out model-wise full-profile Pearson correlation.
+
+PAIRING NULL
+For rank 32, preserve matrices and outer folds but randomly permute target TRAINING model pairing
+before fitting the OLS map. Held-out pairings remain correct.
+999 deterministic permutations, seed 20260927.
+Primary forward-null statistic = pooled entrywise R2.
+One-sided p = (1 + count(null >= observed)) / 1000.
+
+DIRECTIONAL LINEAGE TEST
+For each held-out lineage l:
+D_l = forward target-score energy recovery - reverse target-score energy recovery.
+Primary directionality statistics:
+- median D_l;
+- one-sided sign-flip p for mean D_l.
+Use exact sign flips if L <= 20; otherwise 100,000 deterministic sign flips, seed 20260928.
+
+TRANSPORTABLE-SUBSPACE REPLICATION
+Using the same rank-32 forward map:
+For target PCs j=1..32 pool held-out actual/predicted scores and calculate zero-baseline score R2_j.
+Let w_j be mean target explained-variance ratio across folds.
+Define positive transported variance weight:
+V+(K) = sum_{j<=K} max(R2_j,0) * w_j.
+Define concentration:
+C4 = V+(4) / V+(32), if V+(32)>0.
+
+DISCOVERY-BASED EFFECT-SIZE BENCHMARK
+Discovery v24 forward rank-32 transport efficiency was ~0.165.
+To avoid declaring replication from a trivial but significant effect, freeze a conservative half-discovery benchmark:
+forward oracle-normalized efficiency >= 0.08.
+
+PRIMARY SUCCESS REQUIRES ALL
+1. all feasibility gates pass;
+2. forward pooled transport R2 > 0;
+3. forward pairing-null p < 0.01;
+4. forward oracle-normalized efficiency >= 0.08;
+5. forward efficiency > reverse efficiency;
+6. median lineage D_l > 0 AND one-sided lineage sign-flip p < 0.05;
+7. C4 >= 0.50;
+8. no post-hoc changes to dataset, mapping, coverage rule, rank, model, thresholds, or exclusions.
+
+Any failed primary criterion => v27 FAIL.
+Availability/feasibility failure => v27 ABORTED / NON-EVALUABLE, not negative.
+
+PREDECLARED SECONDARIES
+Only after the primary result is written:
+- rank curve at 1,2,4,8,16,32 using same frozen pipeline;
+- Spearman model-profile correlation;
+- C2 and C8 concentration;
+- per-PC fold stability;
+- lineage table.
+Secondaries cannot rescue the primary.
+
+INTERPRETATION BOUND
+If v27 passes:
+Supports prospective replication that CRISPR dependency geometry contains a directional, restricted latent subspace
+that transports into an independent Achilles RNAi dependency regime better than the reverse.
+
+A pass does NOT by itself establish:
+- universal organizational identity;
+- a universal scalar state;
+- biological coarse-graining as opposed to assay/technology coarse-graining;
+- applicability to all complex systems.
+
+If v27 fails:
+The v23-v25 directional transport/coarse-graining interpretation remains exploratory and dataset-specific.
+
+NATURE-GRADE DECISION RULE
+A strong v27 pass would materially elevate the human result because the directionality and subspace-concentration
+predictions were frozen before Achilles numerical outcomes. It would justify treating directional operator transport
+as a prospectively replicated human phenomenon.
+Whether the complete project is ready for a Nature-family general-claim submission must still be judged against
+effect size, independence limitations, yeast/human integration, and need for a third regime or prospective experiment.

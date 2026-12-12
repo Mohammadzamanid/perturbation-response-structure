@@ -1,0 +1,96 @@
+GLOBAL-SUSCEPTIBILITY SPECIFICITY DIAGNOSTIC — v32
+Date frozen: 2026-09-27
+Status: EXPLORATORY MECHANISTIC DIAGNOSTIC specified after the binding v31 PRIMARY PASS.
+
+BACKGROUND
+v31 prospectively passed every frozen primary criterion for Sanger Project Score CRISPR -> GDSC2 LN_IC50:
+forward R2=0.0687661, oracle-normalized efficiency=0.103563, reverse R2=-0.0404079,
+forward pairing-null p=.001, exact lineage directionality p=.00024414, and all 12 held-out lineages had
+forward energy recovery greater than reverse.
+
+v31 secondaries also showed distributed-source -> compact-target geometry:
+target4 E(32->4)=0.147028 vs E(4->4)=0.096717, requiring source rank 32 to reach 90% of max;
+C4=0.9158 and C8=0.9481.
+
+CORE REVIEWER THREAT
+The cross-regime transport might largely reflect a trivial broad "fragility/sensitivity" scalar:
+models globally vulnerable to CRISPR perturbation may also be globally drug-sensitive.
+If so, the result would still be predictive but would not support a richer organizational transport geometry.
+
+PURPOSE
+Test whether the v31 forward transport survives removal of model-wise global susceptibility components.
+
+LOCKS
+Use exactly the v31:
+- 286 models
+- 12 OncoTree lineages
+- 16,137 source genes
+- 277 GDSC2 target drugs
+- Sanger corrected-logFC source
+- GDSC2 LN_IC50 target
+No remapping, reselection, alternate endpoint, alternate rank grid, or outcome-based filtering.
+
+OUTER VALIDATION
+Identical leave-one-lineage-out folds to v31.
+All feature standardization, nuisance removal, PCA, and OLS are training-fold based except row demeaning,
+which is an algebraic per-model operation using only that model's own feature profile.
+
+DIAGNOSTIC 1 — GLOBAL-ONLY BASELINE
+After v31-style training standardization:
+gX = mean standardized source-gene score for each model.
+Fit multivariate OLS on training models:
+    standardized target drug profile ~ gX
+Evaluate held-out pooled entrywise R2.
+This quantifies how much of v31 can be explained by one broad source susceptibility scalar.
+
+DIAGNOSTIC 2 — TARGET-DEMEANED TRANSPORT
+After v31-style standardization:
+Y* = Y - rowmean(Y)
+Remove each model's global drug-sensitivity mean.
+Do not row-demean X.
+Fit separate training PCA bases and the same rank-32 OLS maps:
+X -> Y*
+and reverse Y* -> X.
+Report pooled R2, oracle R2, oracle-normalized efficiency, pairing-null p, and lineage directionality.
+
+DIAGNOSTIC 3 — BOTH-SIDES-DEMEANED TRANSPORT
+X* = X - rowmean(X)
+Y* = Y - rowmean(Y)
+Then repeat the same rank-32 transport analysis.
+This is the stronger test that removes broad model susceptibility from both regimes.
+
+PAIRING NULL
+999 target-training-pair permutations per residualization scenario, deterministic seed 20261001 for target-demeaned
+and 20261002 for both-demeaned. One-sided empirical p as in v31.
+
+DIRECTIONALITY
+Exact sign-flip test across the same 12 held-out lineages.
+
+PREDECLARED INTERPRETATION
+Strong "not merely global susceptibility" support requires BOTH:
+A) target-demeaned forward R2 > 0, pairing-null p < .01, forward efficiency > reverse, and lineage sign-flip p < .05;
+B) both-demeaned forward R2 > 0 and pairing-null p < .01.
+No numerical threshold on residualized efficiency is imposed because this is a nuisance-removal diagnostic, not a
+new confirmatory primary.
+
+If only target-demeaned survives:
+the pharmacologic transport is not just global drug sensitivity, but some source-global contribution may remain.
+
+If both survive:
+the cross-regime relation contains multivariate structure beyond broad model-level susceptibility on either side.
+
+If neither survives:
+reinterpret v31 narrowly as predominantly a cross-regime global susceptibility/fragility mapping.
+The binding v31 predictive PASS remains valid, but the richer organizational-transport claim is downgraded.
+
+NO FLEXIBILITY
+No alternative demeaning definitions.
+No PC exclusion based on outcomes.
+No pathway/drug selection.
+No nonlinear model.
+No regularization tuning.
+No AUC/Z_SCORE.
+No lineage threshold changes.
+No post-hoc rank selection.
+
+This v32 diagnostic cannot alter the binding v31 primary PASS; it only changes mechanistic interpretation.
